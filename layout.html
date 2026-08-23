@@ -1,0 +1,162 @@
+<!DOCTYPE html> <!-- Documento HTML5 -->
+<html lang="pt-BR"> <!-- Idioma: português-brasileiro -->
+<head>
+    <meta charset="UTF-8"> <!-- Codificação de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptação da página a diferentes tamanhos de telas -->
+    <!-- Adição da Fonte Nunito, attravés do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <title>Madeira e Cia Ltda.</title> <!-- Título da aba da página -->
+
+    <!-- Estilos CSS da página -->
+    <style>
+        /* Configuração geral */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box; }
+            body {
+                font-family: "Nunito", sans-serif;
+                background-color: #f6eee4;
+                color: #404143;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column; }
+
+        /* Área principal */
+            .container {
+                width: 100%;
+                max-width: 650px;
+                margin: auto;
+                padding: 20px 20px; }
+
+        /* Área que contém o formulário */
+            .card {
+                background-color: #fffaf5;
+                padding: 40px;
+                border-radius: 20px;
+                box-shadow: 0 5px 20px rgba(73, 45, 28, 0.25); }
+
+        /* Título principal */
+            h1 {
+                text-align: center;
+                color: #5f3a22;
+                margin-bottom: 8px;
+                font-size: 40px;
+                font-weight: 800; }
+
+        /* Slogan promocional */
+            .subtitulo {
+                text-align: center;
+                color: #a35d32;
+                margin-bottom: 30px;
+                font-size: 24px;
+                font-weight: 600; }
+
+        /* Organização dos campos */
+            .cliente, .valorCompra, .pagamento {
+                margin-bottom: 25px; }
+
+        /* Textos dos campos */
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 700;
+                font-size: 18px;
+                color: #404143; }
+
+        /* Campos de preenchimento */
+            input, select {
+                width: 100%;
+                padding: 15px;
+                border: 1px solid #a35d32;
+                border-radius: 15px;
+                font-family: "Nunito", sans-serif;
+                font-size: 18px;
+                background-color: #ffffff;
+                color: #404143; }
+            input::placeholder {
+                color: #404143;
+                opacity: 1; }
+
+        /* Destaque dos campos quando selecionados */
+            input:focus, select:focus {
+                outline: none;
+                border-color: #a35d32; }
+
+        /* Botão */
+            button {
+                width: 100%;
+                padding: 15px;
+                border: none;
+                border-radius: 15px;
+                background-color: #5f3a22;
+                color: #ffffff;
+                font-family: "Nunito", sans-serif;
+                font-size: 18px;
+                font-weight: 700;
+                cursor: pointer; }
+
+        /* Efeito ao passar o mouse sobre o botão */
+            button:hover {
+                background-color: #a35d32; }
+
+        /* Rodapé */
+            footer {
+                text-align: center;
+                padding: 15px;
+                color: #5f3a22;
+                font-size: 20px; }
+
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        
+        <section class="card"> <!-- Agrupamento do conteúdo do formulário, para organização do layout da página -->
+
+        <form action="formulario.php" method="POST"> <!-- Formulário que envia os dados preenchidos, para o arquivo formulario.php, através do Método POST -->
+
+            <h1>PROMOÇÃO DE ANIVERSÁRIO</h1> <!-- Título principal da página -->
+            <p class="subtitulo">A festa é nossa, o presente é seu!</p> <!-- Slogan promocional -->
+
+            <div class="cliente"> <!-- Campo destinado ao nome do cliente -->
+                <label for="txtNome">NOME DO CLIENTE:</label>
+                <!-- O atributo required torna o seu preenchimento obrigatório -->
+                <input type="text" id="txtNome" name="txtNome" placeholder="Digite o seu nome" required></div>
+            
+            <div class="valorCompra"> <!-- Campo destinado ao valor da compra -->
+                <label for="txtValorCompra">VALOR DA COMPRA:</label>
+                <!--O atributo step="0.01" permite valores com centavos
+                O atributo min="0" impede valores menores que zero
+                O atributo required torna o seu preenchimento obrigatório -->
+                <input type="number" id="txtValorCompra" name="txtValorCompra" placeholder="Digite o valor da compra" step="0.01" min="0" required></div>
+            
+            <div class="pagamento"> <!-- Campo destinado à forma de pagamento -->
+                <label for="cmbPag">FORMA DE PAGAMENTO:</label>
+                <!-- Lista de formas de pagamento disponíveis
+                O atributo name="cmbPag" identifica a opção escolhida para que o PHP possa receber esse dado
+                O atributo required torna o seu preenchimento obrigatório -->
+                <select id="cmbPag" name="cmbPag" required>
+                    <option value="">Selecione a opção desejada para o pagamento</option>
+                    <option value="deposito">DEPÓSITO: 10% de desconto</option>
+                    <option value="boleto">BOLETO: 8% de desconto</option>
+                    <option value="cartaoCredito">CARTÃO DE CRÉDITO: sem desconto</option>
+                </select></div>
+            
+            <button type="submit">CALCULAR DESCONTO</button> <!-- Botão para enviar o conteúdo do formulário e calcular o desconto do cliente -->
+
+        </form>
+
+        </section>
+
+    </main>
+
+    <footer>Madeira e Cia Ltda. © 2026</footer> <!-- Rodapé da página -->
+
+</body>
+
+</html>
